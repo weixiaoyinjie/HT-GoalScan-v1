@@ -1,9 +1,9 @@
-name: Build HT GoalScan v1.0 Phone and Watch8
+name: Build HT GoalScan v1.1 Phone and Watch8
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'HT_GoalScan_v1_0_OneUpload.zip'
+      - 'HT_GoalScan_v1_1_OneUpload.zip'
       - '.github/workflows/build-apk.yml'
       - 'app/**'
       - 'wear/**'
@@ -25,8 +25,8 @@ jobs:
       - name: Unpack source
         run: |
           set -euo pipefail
-          if [ -f HT_GoalScan_v1_0_OneUpload.zip ]; then
-            unzip -oq HT_GoalScan_v1_0_OneUpload.zip
+          if [ -f HT_GoalScan_v1_1_OneUpload.zip ]; then
+            unzip -oq HT_GoalScan_v1_1_OneUpload.zip
           fi
           test -f app/build.gradle
           test -f wear/build.gradle
@@ -54,12 +54,12 @@ jobs:
       - name: Phone APK
         uses: actions/upload-artifact@v4
         with:
-          name: PHONE-HT-GoalScan-v1.0
+          name: PHONE-HT-GoalScan-v1.1
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - name: Watch APK
         uses: actions/upload-artifact@v4
         with:
-          name: WATCH-HT-GoalScan-v1.0
+          name: WATCH-HT-GoalScan-v1.1
           path: wear/build/outputs/apk/debug/wear-debug.apk
           if-no-files-found: error
